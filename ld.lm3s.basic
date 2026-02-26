@@ -1,0 +1,13 @@
+/*
+ * Linker script for TI LM3S8962 Evaluation Board
+ * Flash: 256KB at 0x00000000
+ * RAM: 64KB at 0x20000000
+ */
+
+MEMORY
+{
+	rom (rx) : ORIGIN = 0x00000000, LENGTH = 256K
+	ram (rwx) : ORIGIN = 0x20000000, LENGTH = 64K
+}
+
+INCLUDE ./cortex-m-generic.ld
