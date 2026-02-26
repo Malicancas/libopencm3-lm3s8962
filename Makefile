@@ -78,6 +78,17 @@ flash-lm3s-test: $(OD)/lm3s/lm3s_test_all_leds.elf
 		-c "reset run" \
 		-c "shutdown"
 
+# Flash OLED Display
+flash-lm3s-oled: $(OD)/lm3s/lm3s_oled.elf
+	@echo "Gravando LM3S8962 OLED Display usando OpenOCD..."
+	openocd -f board/ek-lm3s8962.cfg \
+		-c "init" \
+		-c "reset halt" \
+		-c "flash write_image erase $(OD)/lm3s/lm3s_oled.elf" \
+		-c "verify_image $(OD)/lm3s/lm3s_oled.elf" \
+		-c "reset run" \
+		-c "shutdown"
+
 # Alternativa usando lm4flash (se estiver instalado)
 flash-lm3s-lm4: $(OD)/lm3s/lm3s_blink.bin
 	@echo "Gravando LM3S8962 Blink usando lm4flash..."
@@ -87,5 +98,9 @@ flash-lm3s-button-lm4: $(OD)/lm3s/lm3s_button.bin
 	@echo "Gravando LM3S8962 Button usando lm4flash..."
 	lm4flash $(OD)/lm3s/lm3s_button.bin
 
-.PHONY: realall.really outdir clean all reset-lm3s flash-lm3s flash-lm3s-button flash-lm3s-test flash-lm3s-lm4 flash-lm3s-button-lm4
+flash-lm3s-oled-lm4: $(OD)/lm3s/lm3s_oled.bin
+	@echo "Gravando LM3S8962 OLED usando lm4flash..."
+	lm4flash $(OD)/lm3s/lm3s_oled.bin
+
+.PHONY: realall.really outdir clean all reset-lm3s flash-lm3s flash-lm3s-button flash-lm3s-test flash-lm3s-oled flash-lm3s-lm4 flash-lm3s-button-lm4 flash-lm3s-oled-lm4
 $(V).SILENT:
