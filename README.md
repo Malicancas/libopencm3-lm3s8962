@@ -2,6 +2,10 @@
 
 **Exemplos didácticos de firmware para a placa de avaliação EK-LM3S8962 da Texas Instruments**
 
+<p align="center">
+  <img src="blink.gif" alt="EK-LM3S8962 — LED a piscar" width="480">
+</p>
+
 ---
 
 ## Resumo
